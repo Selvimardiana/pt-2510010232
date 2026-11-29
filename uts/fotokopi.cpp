@@ -8,9 +8,9 @@
 using namespace std;
 
 int main() {
-    const int HARGA_KECIL = 300;     // 1 sampai 50 halaman
-    const int HARGA_SEDANG = 250;    // 51 sampai 200 halaman
-    const int HARGA_BESAR = 200;     // lebih dari 200 halaman
+    const int HARGA_KECIL = 300;
+    const int HARGA_SEDANG = 250;
+    const int HARGA_BESAR = 200;
     const int BATAS_KECIL = 50;
     const int BATAS_SEDANG = 200;
     const int MAKS_HALAMAN = 1000;
@@ -20,7 +20,7 @@ int main() {
     cout << "Jumlah pesanan: ";
     cin >> jumlah;
 
-    while (cin.fail() || jumlah < 1) {           // contoh pembacaan aman; pakai pola ini untuk halaman
+    while (cin.fail() || jumlah < 1) {
         cin.clear();
         cin.ignore(1000, '\n');
         cout << "Harus bilangan bulat paling sedikit 1. Jumlah pesanan: ";
@@ -35,8 +35,9 @@ int main() {
     int banyak_kecil = 0;
     int banyak_sedang = 0;
     int banyak_besar = 0;
+
     // TODO 5a: deklarasikan penampung biaya terbesar (mulai -1) dan nama pemesannya.
-    int biaya_terbesar = 0;
+     int biaya_terbesar = -1;
     string nama_terbesar;
 
     for (int i = 1; i <= jumlah; i++) {
@@ -51,15 +52,15 @@ int main() {
         //         Pesan penolakan: "Nama tidak boleh kosong." dan "Nama tidak boleh mengandung angka."
         bool nama_valid = false;
 
-        while (!nama_valid) {
+        do {
             cout << "Nama pemesan : ";
-            getline(cin,nama);
+            getline(cin, nama);
 
             bool kosong = true;
             bool ada_angka = false;
 
-            for (char c : nama){
-                if (isspace(static_cast<unsigned char>(c))){
+            for (char c : nama) {
+                if (!isspace(static_cast<unsigned char>(c))) {
                     kosong = false;
                 }
 
@@ -75,34 +76,34 @@ int main() {
             } else {
                 nama_valid = true;
             }
-        }
+
+        } while (!nama_valid);
 
         bool awal_kata = true;
+
         for (char &c : nama) {
-            if(isspace(static_cast<unsigned char>(c))) {
-                awal_kata = true;   
+            if (isspace(static_cast<unsigned char>(c))) {
+                awal_kata = true;
             } else {
-                if (awal_kata){
-                    c= static_cast<char>(
+                if (awal_kata) {
+                    c = static_cast<char>(
                         toupper(static_cast<unsigned char>(c)));
                     awal_kata = false;
-                }else{
-                    c= static_cast<char>(
+                } else {
+                    c = static_cast<char>(
                         tolower(static_cast<unsigned char>(c)));
-
                 }
             }
         }
-
         // TODO 2: baca halaman dengan aman (bilangan bulat 1 sampai MAKS_HALAMAN), pola seperti jumlah di atas.
         //         Pesan penolakan: "Harus bilangan bulat 1 sampai 1000. Halaman: "
         cout << "Halaman (1-" << MAKS_HALAMAN << "): ";
         cin >> halaman;
 
         while (cin.fail() || halaman < 1 ||
-            halaman > MAKS_HALAMAN) {
+               halaman > MAKS_HALAMAN) {
             cin.clear();
-            cin.ignore(1000,'\n');
+            cin.ignore(1000, '\n');
             cout << "Harus bilangan bulat 1 sampai 1000. Halaman: ";
             cin >> halaman;
         }
@@ -114,77 +115,88 @@ int main() {
         warna = static_cast<char>(
             toupper(static_cast<unsigned char>(warna)));
 
-        while (warna != 'Y' && warna != 'T'){
-            cout << "Hanya Y atau T. Berwarna (Y/T):";
+        while (warna != 'Y' && warna != 'T') {
+            cout << "Hanya Y atau T. Berwarna (Y/T): ";
             cin >> warna;
 
             warna = static_cast<char>(
                 toupper(static_cast<unsigned char>(warna)));
         }
+
         cin.ignore(1000, '\n');
 
         // TODO 4: tentukan harga per halaman dari jumlah halaman (kecil, sedang, besar) dan tambah
         //         penghitung kategorinya; biaya = halaman * harga, dikali 2 bila berwarna.
         int harga_per_halaman = 0;
 
-        if (halaman <=BATAS_KECIL){
+        if (halaman <= BATAS_KECIL) {
             harga_per_halaman = HARGA_KECIL;
             banyak_kecil++;
-        }else if (halaman <= BATAS_SEDANG){
-             harga_per_halaman = HARGA_SEDANG;
-             banyak_sedang++;
-        }else{
+        } else if (halaman <= BATAS_SEDANG) {
+            harga_per_halaman = HARGA_SEDANG;
+            banyak_sedang++;
+        } else {
             harga_per_halaman = HARGA_BESAR;
             banyak_besar++;
         }
 
         int biaya = halaman * harga_per_halaman;
 
-        if (warna == 'Y'){
-            biaya *=2;
+        if (warna == 'Y') {
+            biaya *= 2;
         }
-        cout << "  " << left << setw(16) << nama << right << setw(6) << halaman;
-            
+
+        cout << "  " << left << setw(16) << nama
+             << right << setw(6) << halaman;
+
         if (warna == 'Y') {
             cout << setw(7) << "Warna";
         } else {
             cout << setw(7) << "Hitam";
         }
+
         cout << setw(9) << biaya << "\n";
 
         total_halaman += halaman;
         total_pendapatan += biaya;
         // TODO 5b: perbarui biaya terbesar dan nama pemesannya bila biaya ini lebih besar.
-            if (biaya > biaya_terbesar){
-                biaya_terbesar = biaya;
-                nama_terbesar = nama;
-            }
+             if (biaya > biaya_terbesar) {
+            biaya_terbesar = biaya;
+            nama_terbesar = nama;
+        }
     }
 
     cout << "\n=== Rekap Hari Ini ===\n";
     cout << "Jumlah pesanan    : " << jumlah << "\n";
     cout << "Total halaman     : " << total_halaman << "\n";
     cout << "Total pendapatan  : " << total_pendapatan << "\n";
-    cout << "Rata-rata halaman : " << static_cast<double>(total_halaman) / jumlah << "\n";
+    cout << "Rata-rata halaman : "
+         << static_cast<double>(total_halaman) / jumlah << "\n";
+
     // TODO 5c: cetak "Terbesar          : " diikuti nama dan biaya terbesar dalam kurung.
-    cout << "Terbesar       :"<<biaya_terbesar
-        <<"("<< biaya_terbesar << ")\n";
-    
+    cout << "Terbesar          : " << nama_terbesar
+         << " (" << biaya_terbesar << ")\n";
     // TODO 6: tiga baris batang (Kecil, Sedang, Besar) memakai perulangan bersarang:
     //         perulangan luar memilih label dan jumlahnya, perulangan dalam mencetak tanda # sebanyak itu.
     //         Format tiap baris: label rata kiri selebar 7, lalu "| ", batang, spasi, jumlah. Contoh: "Kecil  | ## 2"
     cout << "\nSebaran ukuran pesanan:\n";
 
     string label[] = {"Kecil", "Sedang", "Besar"};
-    int banyak[] = {banyak_kecil, banyak_sedang, banyak_besar};
-     for (int i = 0; i < 3; i++){
+    int banyak[] = {
+        banyak_kecil,
+        banyak_sedang,
+        banyak_besar
+    };
+
+    for (int i = 0; i < 3; i++) {
         cout << left << setw(7) << label[i] << "| ";
 
-        for (int j =0; j < banyak[i]; j++) {
+        for (int j = 0; j < banyak[i]; j++) {
             cout << "#";
         }
 
-        cout << "" << banyak[i] << "\n";
-     }
+        cout << " " << banyak[i] << "\n";
+    }
+
     return 0;
 }
